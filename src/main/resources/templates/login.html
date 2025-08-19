@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <!-- Bootstrap Header -->
+    <div th:replace="~{fragments/bootstrap :: bootstrapHeader('Home Page')}"></div>
+    
+    <!-- Site Header -->
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+    
+    <!-- Login Form -->
+    <div class="flex-grow-1 d-flex justify-content-center align-items-center card shadow-lg p-4 rounded-4">
+        <form th:action="@{/login}" method="post">
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="username" class="form-label">Email</label>
+                <input type="email" class="form-control" id="username"
+                       name="username" placeholder="Enter your email" required>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" 
+                       name="password" placeholder="Enter your password" required>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+
+            <!-- Error Message -->
+            <div th:if="${param.error}" class="alert alert-danger mt-3">
+                Invalid email or password.
+            </div>
+
+            <!-- Logout Message -->
+            <div th:if="${param.logout}" class="alert alert-success mt-3">
+                You have been logged out successfully.
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+    <!-- Bootstrap Scripts -->
+    <div th:replace="~{fragments/bootstrap :: bootstrapScripts}"></div>
+</body>
+</html>
